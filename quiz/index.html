@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14202e">
+<link rel="icon" href="../img/icone-180.png">
+<link rel="apple-touch-icon" href="../img/icone-180.png">
+<title>Placar da Presença: qual a sua nota de pai presente? | Manual do Pai Real</title>
+<meta name="description" content="Teste grátis do Manual do Pai Real: 10 frases, 2 minutos. Descubra sua nota de pai presente e ganhe a primeira missão de 10 minutos para fazer hoje com seu filho.">
+<meta property="og:title" content="Seu filho não veio com manual. Agora você tem um.">
+<meta property="og:description" content="Teste grátis: descubra sua nota de pai presente e ganhe a primeira missão de 10 minutos para fazer hoje.">
+<meta property="og:image" content="https://paiperfeito.github.io/img/fase-crianca.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700;800&display=swap">
+<style>
+/* Teste grátis (Placar da Presença) + página de venda do Manual do Pai Real.
+   Mesma identidade do app: azul-marinho, dourado e fundo claro quente. Letra mínima de 16 px; tudo cabe em 360 px. */
+:root {
+  --navy: #14202e; --navy2: #1d2f44; --ouro: #C9A227; --ouro-tx: #7A5C08; --ouro-cl: #F6EBC6;
+  --creme: #FBF6EC; --creme2: #F3EBDB; --papel: #FFFFFF; --linha: #E6DCC8;
+  --tx: #1B2430; --tx2: #4F5A66; --claro: #F3ECD9; --claro2: #C9C3B2;
+  --verm: #9E2F27; --verm-bg: #FBECE9; --verde: #22613F; --verde-bg: #E8F3EC;
+  --display: "Bricolage Grotesque", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; }
+body { background: var(--creme); color: var(--tx); font: 17px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+img { max-width: 100%; display: block; }
+p, h1, h2, h3, figure, ul { margin: 0; }
+button { font-family: inherit; }
+.in { max-width: 620px; margin: 0 auto; padding: 0 16px; }
+.ouro-m { background: linear-gradient(transparent 60%, rgba(201,162,39,.45) 60%); padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.eyebrow { font: 800 16px/1.3 var(--body); letter-spacing: .6px; color: var(--ouro-tx); }
+.escuro .eyebrow { color: var(--ouro); }
+
+/* topo */
+.topo { display: flex; align-items: center; justify-content: center; gap: 10px; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 10px; font: 800 16px var(--body); letter-spacing: 1.6px; color: var(--navy); }
+.emb { display: inline-grid; place-items: center; flex: none; border-radius: 50%; overflow: hidden; background: var(--navy); }
+.emb img { width: 114%; height: 114%; max-width: none; object-fit: cover; }
+.topo .emb { width: 32px; height: 32px; }
+.prog { height: 5px; background: var(--linha); max-width: 560px; margin: 4px auto 0; border-radius: 99px; overflow: hidden; }
+.prog i { display: block; height: 100%; width: 0; background: var(--ouro); transition: width .3s ease; }
+
+/* botões */
+.btn { display: block; width: 100%; max-width: 480px; margin: 0 auto; font: 800 19px/1.25 var(--body); background: var(--ouro); color: var(--navy); border: 0; border-radius: 16px; padding: 18px 16px; min-height: 60px; cursor: pointer; text-align: center; text-decoration: none; box-shadow: 0 14px 28px -14px rgba(122,92,8,.9), inset 0 -3px 0 rgba(0,0,0,.14); }
+.btn:hover { filter: brightness(1.05); } .btn:active { transform: translateY(1px); }
+.seg { display: inline-block; }
+.btn small { display: block; font: 600 16px/1.35 var(--body); opacity: .85; margin-top: 4px; }
+.btn.breve { background: #DDD6C6; color: var(--tx2); cursor: default; box-shadow: none; }
+.btn.navy { background: var(--navy); color: var(--claro); box-shadow: 0 14px 28px -14px rgba(20,32,46,.9); }
+.link { display: block; margin: 14px auto 0; background: none; border: 0; color: var(--tx2); font: 700 16px var(--body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 8px; }
+.escuro .link { color: var(--claro2); }
+
+/* teste */
+.teste { min-height: 100vh; min-height: 100svh; }
+.quiz { max-width: 560px; margin: 0 auto; padding: 14px 16px 40px; display: grid; gap: 16px; }
+.hero { border-radius: 20px; overflow: hidden; aspect-ratio: 2 / 1; background: var(--creme2); }
+.hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.quiz h1 { font: 800 clamp(30px, 8.6vw, 42px)/1.08 var(--display); letter-spacing: -.6px; color: var(--navy); text-wrap: balance; }
+.quiz .sub { font-size: 18px; color: var(--tx2); text-wrap: pretty; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { font: 700 16px var(--body); padding: 6px 12px; border-radius: 99px; background: var(--papel); border: 1px solid var(--linha); color: var(--navy); }
+.pergunta { font: 800 clamp(22px, 6.2vw, 28px)/1.2 var(--display); letter-spacing: -.3px; color: var(--navy); text-wrap: balance; }
+.frase { font: 800 clamp(24px, 7vw, 32px)/1.18 var(--display); letter-spacing: -.4px; color: var(--navy); text-wrap: balance; }
+.dica { font-size: 16px; color: var(--tx2); }
+.intro { background: var(--papel); border: 1px solid var(--linha); border-left: 4px solid var(--ouro); border-radius: 14px; padding: 12px 14px; font-size: 16px; color: var(--tx2); }
+.choices { display: grid; gap: 10px; }
+.choice { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; background: var(--papel); border: 2px solid var(--linha); border-radius: 16px; padding: 14px 16px; font: 700 19px/1.3 var(--body); color: var(--tx); cursor: pointer; text-align: left; box-shadow: 0 2px 8px -5px rgba(20,32,46,.25); transition: border-color .15s ease, background .15s ease; }
+.choice:hover { border-color: var(--ouro); }
+.choice.sel { border-color: var(--ouro); background: #FFF6DA; }
+.choice .ic { width: 38px; height: 38px; border-radius: 12px; background: var(--ouro-cl); display: grid; place-items: center; font-size: 20px; flex: none; }
+.qtop { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+.voltar { background: none; border: 0; color: var(--tx2); font: 700 16px var(--body); padding: 8px 4px; cursor: pointer; }
+.ver-direto { text-align: center; font-size: 16px; color: var(--tx2); }
+.ver-direto button { background: none; border: 0; padding: 4px; color: var(--navy); font: 700 16px var(--body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.calc { text-align: center; display: grid; gap: 14px; justify-items: center; padding-top: 40px; }
+.calc .roda { width: 64px; height: 64px; border-radius: 50%; border: 6px solid var(--linha); border-top-color: var(--ouro); animation: gira .8s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* resultado */
+.res { text-align: center; justify-items: center; }
+.dial { width: 200px; height: 200px; position: relative; }
+.dial svg { width: 100%; height: 100%; display: block; }
+.dial .v { position: absolute; inset: 0; display: grid; place-items: center; }
+.dial b { display: block; font: 800 72px/1 var(--display); letter-spacing: -2px; color: var(--navy); }
+.dial b small { font: 700 20px var(--body); color: var(--tx2); letter-spacing: 0; }
+.dial .lbl { display: block; font-size: 16px; color: var(--tx2); font-weight: 700; margin-top: 4px; }
+.pill { display: inline-block; max-width: 100%; font: 800 18px/1.3 var(--body); padding: 10px 18px; border-radius: 18px; background: var(--navy); color: var(--ouro); text-wrap: balance; }
+.res-txt { font-size: 17px; text-align: left; color: var(--tx); }
+.res h2 { font: 800 clamp(26px, 7.4vw, 34px)/1.12 var(--display); color: var(--navy); letter-spacing: -.4px; text-wrap: balance; }
+.missao { width: 100%; background: var(--papel); border-radius: 20px; overflow: hidden; text-align: left; box-shadow: 0 18px 36px -24px rgba(20,32,46,.55); border: 1px solid var(--linha); }
+.missao .foto { aspect-ratio: 3 / 2; background: var(--creme2); }
+.missao .foto img { width: 100%; height: 100%; object-fit: cover; }
+.missao .corpo { padding: 18px 18px 20px; display: grid; gap: 8px; }
+.missao h3 { font: 800 26px/1.15 var(--display); color: var(--navy); letter-spacing: -.3px; }
+.rot { font: 800 16px var(--body); color: var(--ouro-tx); margin-top: 6px; }
+.meta { font: 700 16px var(--body); color: var(--tx2); margin-top: -6px; }
+.aviso { font-size: 16px; color: var(--tx2); }
+
+/* página de venda */
+.sec { padding: 56px 0; }
+.claro { background: var(--creme); }
+.papel { background: var(--papel); }
+.creme2 { background: var(--creme2); }
+.escuro { background: var(--navy); color: var(--claro); }
+.tt { font: 800 clamp(28px, 7.8vw, 40px)/1.1 var(--display); letter-spacing: -.6px; text-align: center; text-wrap: balance; color: var(--navy); }
+.escuro .tt { color: #FFFFFF; }
+.tt .o { color: var(--ouro); }
+.lead { text-align: center; font-size: 18px; color: var(--tx2); margin-top: 14px; text-wrap: balance; }
+.escuro .lead { color: var(--claro2); }
+.centro { text-align: center; }
+.bloco-btn { margin-top: 28px; }
+.mini { text-align: center; font-size: 16px; color: var(--tx2); margin-top: 10px; }
+.escuro .mini { color: var(--claro2); }
+
+.capa { display: grid; justify-items: center; gap: 14px; margin-bottom: 26px; }
+.capa .emb { width: 96px; height: 96px; box-shadow: 0 0 0 3px var(--ouro); }
+.capa .nome { font: 800 22px var(--display); letter-spacing: -.2px; color: #fff; }
+.capa .nome span { color: var(--ouro); }
+.fases-mini { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; }
+.fases-mini span { font: 700 16px var(--body); padding: 6px 12px; border-radius: 99px; border: 1px solid rgba(201,162,39,.6); color: var(--claro); }
+
+.linha-tempo { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 0; }
+.linha-tempo li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 14px; align-items: start; position: relative; padding-bottom: 18px; }
+.linha-tempo li::before { content: ""; position: absolute; left: 36px; top: 40px; bottom: 0; width: 2px; background: var(--linha); }
+.linha-tempo li:last-child::before { display: none; }
+.linha-tempo .idade { display: grid; place-items: center; min-height: 40px; border-radius: 12px; background: var(--navy); color: var(--ouro); font: 800 16px var(--body); text-align: center; padding: 4px; position: relative; z-index: 1; }
+.linha-tempo p { padding-top: 7px; font-size: 17px; }
+.grande { margin-top: 26px; text-align: center; border: 2px solid var(--ouro); border-radius: 20px; padding: 20px 16px; background: var(--papel); }
+.grande b { display: block; font: 800 clamp(24px, 6.8vw, 32px)/1.15 var(--display); color: var(--navy); letter-spacing: -.4px; text-wrap: balance; }
+.texto { margin-top: 22px; display: grid; gap: 12px; font-size: 17px; }
+.texto b { color: var(--navy); }
+
+.selos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.selos span { font: 700 16px var(--body); padding: 7px 12px; border-radius: 99px; background: var(--verde-bg); color: var(--verde); }
+.fone { width: 270px; margin: 30px auto 0; background: #0d1620; border-radius: 38px; padding: 10px; box-shadow: 0 0 0 1px #2b3a4c, 0 30px 50px -26px rgba(20,32,46,.8); }
+.fone .tela { background: var(--creme); border-radius: 30px; padding: 16px 12px 18px; display: grid; gap: 10px; }
+.fone .barra { display: flex; align-items: center; gap: 8px; font: 800 16px var(--body); color: var(--navy); }
+.fone .barra .emb { width: 26px; height: 26px; }
+.fone .chip { justify-self: start; font: 700 16px var(--body); background: var(--navy); color: var(--ouro); padding: 4px 10px; border-radius: 99px; }
+.fone .card { background: var(--papel); border: 1px solid var(--linha); border-radius: 16px; padding: 12px; display: grid; gap: 4px; }
+.fone .card small { font: 800 16px var(--body); color: var(--ouro-tx); }
+.fone .card b { font: 800 18px/1.2 var(--display); color: var(--navy); }
+.fone .card p { font-size: 16px; line-height: 1.4; color: var(--tx2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fone .feito { justify-self: start; margin-top: 4px; font: 800 16px var(--body); background: var(--ouro); color: var(--navy); border-radius: 10px; padding: 6px 12px; }
+.legenda { text-align: center; font-size: 16px; color: var(--tx2); margin-top: 12px; }
+
+.passos { display: grid; gap: 14px; margin-top: 28px; }
+.passo { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--navy2); border-radius: 18px; padding: 18px 16px; }
+.passo .n { width: 52px; height: 52px; border-radius: 50%; background: var(--ouro); color: var(--navy); display: grid; place-items: center; font: 800 24px var(--display); }
+.passo h3 { font: 800 21px/1.2 var(--display); color: #fff; }
+.passo p { color: var(--claro2); font-size: 17px; margin-top: 4px; }
+
+.ferr { display: grid; gap: 16px; margin-top: 28px; }
+.f { background: var(--papel); border: 1px solid var(--linha); border-radius: 20px; padding: 18px 16px; box-shadow: 0 14px 30px -26px rgba(20,32,46,.6); }
+.f .cab { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: center; }
+.f .ic { width: 48px; height: 48px; border-radius: 14px; background: var(--ouro-cl); display: grid; place-items: center; font-size: 22px; }
+.f h3 { font: 800 22px/1.15 var(--display); color: var(--navy); letter-spacing: -.2px; }
+.f .num { font: 800 16px var(--body); color: var(--ouro-tx); }
+.f > p { margin-top: 10px; color: var(--tx2); }
+.ex { margin-top: 14px; background: var(--creme); border-radius: 14px; padding: 14px; display: grid; gap: 8px; }
+.ex .eti { font: 800 16px var(--body); color: var(--ouro-tx); }
+.ex b { color: var(--navy); }
+.ex q { quotes: "“" "”"; font-weight: 600; }
+.evite, .experimente { border-radius: 12px; padding: 10px 12px; font-size: 16px; }
+.evite { background: var(--verm-bg); color: var(--verm); }
+.experimente { background: var(--verde-bg); color: var(--verde); }
+.evite b, .experimente b { display: block; color: inherit; font-weight: 800; }
+.resp3 { display: flex; flex-wrap: wrap; gap: 6px; }
+.resp3 span { font: 700 16px var(--body); padding: 4px 10px; border-radius: 99px; background: var(--papel); border: 1px solid var(--linha); color: var(--navy); }
+
+.guias { display: grid; gap: 16px; margin-top: 28px; }
+.guia { background: var(--papel); border-radius: 20px; overflow: hidden; border: 1px solid var(--linha); box-shadow: 0 14px 30px -26px rgba(20,32,46,.6); }
+.guia .foto { aspect-ratio: 3 / 2; background: var(--creme2); }
+.guia .foto img { width: 100%; height: 100%; object-fit: cover; }
+.guia .corpo { padding: 16px 16px 18px; display: grid; gap: 6px; }
+.guia h3 { font: 800 23px/1.15 var(--display); color: var(--navy); letter-spacing: -.3px; }
+.guia p:not(.eyebrow) { color: var(--tx2); }
+
+.bonus { display: grid; gap: 14px; margin-top: 28px; }
+.b { background: var(--navy2); border-radius: 20px; padding: 18px 16px; display: grid; gap: 8px; }
+.b .tag { justify-self: start; font: 800 16px var(--body); background: var(--ouro); color: var(--navy); padding: 4px 12px; border-radius: 99px; }
+.b .obj { font-size: 17px; color: var(--claro2); }
+.b .obj q { quotes: "“" "”"; color: #fff; font-weight: 700; font-style: italic; }
+.b h3 { font: 800 22px/1.15 var(--display); color: var(--ouro); letter-spacing: -.2px; }
+.b p { color: var(--claro); font-size: 17px; }
+
+.paraquem { display: grid; gap: 12px; margin-top: 28px; }
+.pq { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; background: var(--papel); border: 1px solid var(--linha); border-radius: 16px; padding: 16px 14px; }
+.pq::before { content: "✓"; width: 34px; height: 34px; border-radius: 50%; background: var(--ouro); color: var(--navy); display: grid; place-items: center; font-weight: 900; font-size: 17px; }
+.pq b { display: block; color: var(--navy); font-size: 18px; }
+.pq p { color: var(--tx2); }
+.slogan { text-align: center; font: 800 22px/1.25 var(--display); color: var(--navy); margin-top: 26px; text-wrap: balance; }
+
+.ancora { margin-top: 26px; background: var(--papel); border: 2px solid var(--navy); border-radius: 20px; padding: 8px 16px; }
+.ancora div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px dashed var(--linha); font-size: 17px; }
+.ancora div:last-child { border-bottom: 0; }
+.ancora div span { white-space: nowrap; font-weight: 800; color: var(--tx2); }
+.soma { text-align: center; margin-top: 22px; font: 800 19px var(--body); color: var(--tx2); }
+.soma s { color: var(--verm); text-decoration-thickness: 2px; }
+.hoje { text-align: center; margin-top: 18px; font: 800 20px var(--body); color: var(--navy); }
+.preco { text-align: center; margin-top: 2px; }
+.preco .x { font: 800 clamp(56px, 16vw, 76px)/1 var(--display); letter-spacing: -2px; color: var(--navy); }
+.preco .linha-preco { font: 700 17px/1.45 var(--body); color: var(--tx); margin-top: 8px; text-wrap: balance; }
+.unico { max-width: 520px; margin: 16px auto 0; text-align: center; font: 700 16px/1.45 var(--body); background: #FFF6DA; border: 1px solid #EBD58F; border-radius: 14px; padding: 12px 14px; color: #3A2C00; }
+
+.garantia { display: grid; justify-items: center; gap: 16px; text-align: center; }
+.selo7 { width: 132px; height: 132px; border-radius: 50%; border: 4px solid var(--ouro); display: grid; place-items: center; align-content: center; background: var(--navy2); box-shadow: 0 0 0 8px rgba(201,162,39,.18); }
+.selo7 b { font: 800 46px/1 var(--display); color: var(--ouro); }
+.selo7 span { font: 800 16px var(--body); color: var(--claro); letter-spacing: 1px; }
+.garantia p { color: var(--claro); font-size: 17px; max-width: 520px; }
+
+.urg { display: grid; gap: 14px; margin-top: 28px; }
+.u { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--papel); border: 1px solid var(--linha); border-radius: 18px; padding: 16px 14px; }
+.u .ic { width: 48px; height: 48px; border-radius: 14px; background: var(--ouro-cl); display: grid; place-items: center; font-size: 24px; }
+.u b { display: block; color: var(--navy); font-size: 18px; }
+.u p { color: var(--tx2); }
+
+.faq { display: grid; gap: 10px; margin-top: 26px; }
+.faq details { background: var(--papel); border: 1px solid var(--linha); border-radius: 14px; padding: 16px; }
+.faq summary { font-weight: 800; font-size: 17px; color: var(--navy); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--ouro-tx); font-size: 24px; line-height: 1; flex: none; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { color: var(--tx2); margin-top: 10px; }
+
+.rodape { padding: 40px 0 48px; text-align: center; display: grid; gap: 8px; font-size: 16px; color: var(--claro2); }
+.rodape .emb { width: 44px; height: 44px; margin: 0 auto 6px; box-shadow: 0 0 0 2px var(--ouro); }
+.rodape .slogan-r { font: 800 20px/1.3 var(--display); color: var(--ouro); margin: 8px 0; text-wrap: balance; }
+
+.cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(20,32,46,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid rgba(201,162,39,.4); }
+.cta .btn { padding: 12px 16px; min-height: 56px; font-size: 18px; }
+
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
+@media (min-width: 760px) {
+  .sec { padding: 80px 0; }
+  .guias, .bonus { grid-template-columns: 1fr 1fr; }
+  .in.largo { max-width: 900px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== 1. TESTE: Placar da Presença ===================== -->
+<section class="teste" id="teste" aria-label="Teste grátis Placar da Presença">
+  <header class="topo"><span class="emb"><img src="../img/icone-180.png" alt="" width="32" height="32"></span>MANUAL DO PAI REAL</header>
+  <div class="prog" id="progBox" hidden><i id="prog"></i></div>
+  <div class="quiz" id="v" aria-live="polite">
+    <noscript><p class="intro">Para fazer o teste, abra esta página no navegador do celular com o JavaScript ligado.</p></noscript>
+  </div>
+</section>
+
+<!-- ===================== 2. PÁGINA DE VENDA ===================== -->
+<main id="oferta">
+
+  <!-- promessa (Lowia) -->
+  <section class="sec escuro"><div class="in">
+    <div class="capa"><span class="emb"><img src="../img/icone-180.png" alt="Emblema do Manual do Pai Real: a mão do pai segurando a mão do filho" width="96" height="96" loading="lazy"></span><p class="nome">Manual do <span>Pai Real</span></p></div>
+    <h2 class="tt">Seja um pai mais presente em apenas <span class="o">10 minutos por dia</span>, sem precisar ser um pai perfeito.</h2>
+    <p class="lead">Descubra o que fazer, o que falar e como agir em cada fase da vida do seu filho, do bebê ao adolescente, com o Método Pai da Fase.</p>
+    <div class="fases-mini" aria-label="As 5 fases"><span>0 a 1 ano</span><span>1 a 3</span><span>4 a 6</span><span>7 a 12</span><span>13 ou mais</span></div>
+    <div class="bloco-btn"><a class="btn" data-comprar>Quero o Manual do Pai Real<small data-linha>R$ 47 + R$ 0,99 de taxa do pagamento · pagamento único · Pix ou cartão</small></a></div>
+  </div></section>
+
+  <!-- a história das fases -->
+  <section class="sec claro"><div class="in">
+    <h2 class="tt">Quando você finalmente aprende a lidar com uma fase, seu filho já está entrando em outra...</h2>
+    <ol class="linha-tempo">
+      <li><span class="idade">0 a 1</span><p>Você aprende a decifrar o choro das três da manhã.</p></li>
+      <li><span class="idade">1 a 3</span><p>Aí ele se joga no chão do mercado porque você cortou a banana do jeito errado.</p></li>
+      <li><span class="idade">4 a 6</span><p>Você sobrevive às birras. Agora é "pai, brinca comigo?" toda vez que você encosta no sofá.</p></li>
+      <li><span class="idade">7 a 12</span><p>Você pergunta como foi a escola e recebe um "normal". O resto ele conta às dez e meia da noite.</p></li>
+      <li><span class="idade">13 ou mais</span><p>E um dia as respostas viram "tá", "não" e "sei lá".</p></li>
+    </ol>
+    <div class="grande"><b>O mesmo pai. Um filho diferente a cada fase.</b></div>
+    <div class="texto">
+      <p>E ninguém te ensinou o que fazer em cada uma delas.</p>
+      <p>O difícil não é amar seu filho. <b>É saber o que fazer com esse amor quando a vida real acontece.</b></p>
+      <p>O problema não é você, nem o trabalho, nem o celular. É a paternidade no improviso: cada fase chega sem aviso, e você descobre o que fazer só depois que ela passou.</p>
+    </div>
+  </div></section>
+
+  <!-- o que é -->
+  <section class="sec papel"><div class="in">
+    <h2 class="tt">Não é curso. É uma <span class="ouro-m">ferramenta no seu celular.</span></h2>
+    <p class="lead">Nada de aula de duas horas nem livro grosso. Você abre no navegador do celular, diz a idade do seu filho e vê na hora o que fazer hoje, o que falar na situação difícil e o que esperar desta fase.</p>
+    <div class="selos"><span>Sem baixar nada</span><span>Sem mensalidade</span><span>Do bebê ao adolescente</span></div>
+    <div class="fone" aria-hidden="true"><div class="tela">
+      <div class="barra"><span class="emb"><img src="../img/icone-180.png" alt="" width="26" height="26" loading="lazy"></span>Pai Real de Bolso</div>
+      <span class="chip">4 a 6 anos</span>
+      <div class="card"><small>Missão de hoje · 10 min</small><b>Concurso de piada ruim</b><p>Cada um conta uma piada ou uma charada, e quem rir perde. Pode ser a piada mais sem graça do mundo.</p><span class="feito">Feito ✓</span></div>
+      <div class="card"><small>Na Hora H</small><b>Ele perdeu no jogo e deu escândalo</b></div>
+    </div></div>
+    <p class="legenda">Ilustração com textos de verdade do app.</p>
+  </div></section>
+
+  <!-- Método Pai da Fase -->
+  <section class="sec escuro"><div class="in">
+    <p class="eyebrow centro">O método</p>
+    <h2 class="tt" style="margin-top:8px">Método <span class="o">Pai da Fase</span> em 3 passos</h2>
+    <p class="lead">A idade certa. A orientação certa. Uma atitude de cada vez.</p>
+    <div class="passos">
+      <div class="passo"><span class="n">1</span><div><h3>Identifique a fase</h3><p>Você diz a idade do seu filho e vê o que é normal nessa idade, os desafios que mais aparecem e qual é o seu papel de pai agora.</p></div></div>
+      <div class="passo"><span class="n">2</span><div><h3>Saiba como agir</h3><p>Para cada situação difícil, a frase que é melhor evitar, a frase para experimentar no lugar e o que fazer na hora.</p></div></div>
+      <div class="passo"><span class="n">3</span><div><h3>Coloque em prática</h3><p>Uma missão de 10 minutos por dia, quase sempre em casa, com o que você já tem. Sem virar outra pessoa e sem mudar a rotina inteira.</p></div></div>
+    </div>
+  </div></section>
+
+  <!-- o app e as 6 ferramentas -->
+  <section class="sec claro"><div class="in">
+    <p class="eyebrow centro">O principal</p>
+    <h2 class="tt" style="margin-top:8px">Pai Real de Bolso: o app que muda junto com o seu filho</h2>
+    <p class="lead">Seis ferramentas no celular, ajustadas para a idade dele. Veja um exemplo real de cada uma.</p>
+    <div class="ferr">
+
+      <article class="f">
+        <div class="cab"><span class="ic" aria-hidden="true">🧭</span><div><p class="num">Ferramenta 1</p><h3>Radar da Fase</h3></div></div>
+        <p>O que esperar da idade, os 5 desafios da fase, o seu papel de pai e os sinais que pedem uma conversa com o pediatra.</p>
+        <div class="ex"><p class="eti">Exemplo real · 1 a 3 anos</p>
+          <p><q>A birra é normal nessa idade: ele sente muito e ainda não sabe falar nem se controlar.</q></p>
+          <p><b>Seu papel:</b> <q>ser a calma no meio da tempestade: limite firme, voz baixa e colo depois.</q></p></div>
+      </article>
+
+      <article class="f">
+        <div class="cab"><span class="ic" aria-hidden="true">⏱️</span><div><p class="num">Ferramenta 2</p><h3>10 Minutos de Pai</h3></div></div>
+        <p>30 missões rápidas para cada fase, 150 no total: brincar, conversar, cuidar, ensinar uma coisa sua. Quase tudo em casa e sem gastar nada.</p>
+        <div class="ex"><p class="eti">Exemplo real · 7 a 12 anos</p>
+          <p><b>Bilhete escondido.</b> Escreva um bilhete curto, à mão, e esconda no estojo ou na lancheira. Algo como: "Vi o quanto você se esforçou ontem, tô contigo". Não cobre resposta nem pergunte se ele leu.</p></div>
+      </article>
+
+      <article class="f">
+        <div class="cab"><span class="ic" aria-hidden="true">💬</span><div><p class="num">Ferramenta 3</p><h3>Na Hora H</h3></div></div>
+        <p>O que falar e o que fazer nas horas difíceis: birra, tela, mentira, nota baixa, porta batida. São 12 situações em cada fase.</p>
+        <div class="ex"><p class="eti">Exemplo real · 4 a 6 anos</p>
+          <p><b>Ele não quer largar o celular nem desligar a televisão.</b></p>
+          <p class="evite"><b>✕ Evite</b>"Se não desligar agora, eu jogo esse negócio fora!"</p>
+          <p class="experimente"><b>✓ Experimente</b>"Eu sei que você quer continuar. O tempo de tela acabou. Você desliga ou prefere que eu desligue?"</p></div>
+      </article>
+
+      <article class="f">
+        <div class="cab"><span class="ic" aria-hidden="true">📅</span><div><p class="num">Ferramenta 4</p><h3>30 Dias de Presença</h3></div></div>
+        <p>Um desafio de 30 dias: uma atitude por dia, para a presença virar costume e não depender de sobrar tempo.</p>
+        <div class="ex"><p class="eti">Exemplo real de um dia · 13 anos ou mais</p>
+          <p><b>O mico do pai.</b> Conte uma história sua de quando tinha a idade dele: um fora que você levou, uma roupa ridícula, uma besteira que fez. Não transforme em lição de moral. Se ele rir de você, missão cumprida.</p></div>
+      </article>
+
+      <article class="f">
+        <div class="cab"><span class="ic" aria-hidden="true">📓</span><div><p class="num">Ferramenta 5</p><h3>Pai, Me Conta</h3></div></div>
+        <p>Um diário de memórias com 40 perguntas, para você guardar o que não quer esquecer de cada fase.</p>
+        <div class="ex"><p class="eti">Exemplos reais</p>
+          <p><q>Qual frase dele você nunca vai esquecer?</q></p>
+          <p><q>Qual foi a última vez que vocês riram até a barriga doer?</q></p></div>
+      </article>
+
+      <article class="f">
+        <div class="cab"><span class="ic" aria-hidden="true">🏆</span><div><p class="num">Ferramenta 6</p><h3>Placar da Presença</h3></div></div>
+        <p>A nota de pai presente do teste lá de cima: 10 hábitos do dia a dia, para refazer quando quiser e ver onde dá para melhorar. Mede hábitos, nunca o seu valor como pai.</p>
+        <div class="ex"><p class="eti">Exemplo real</p>
+          <p><q>Quando meu filho fala comigo, consigo ouvir sem olhar para o celular.</q></p>
+          <div class="resp3"><span>Raramente</span><span>Às vezes</span><span>Frequentemente</span></div></div>
+      </article>
+
+    </div>
+  </div></section>
+
+  <!-- os 5 guias -->
+  <section class="sec papel"><div class="in largo">
+    <div class="in" style="padding:0">
+      <p class="eyebrow centro">Coleção Pai em Cada Fase</p>
+      <h2 class="tt" style="margin-top:8px">5 guias, um para cada idade do seu filho</h2>
+      <p class="lead">Cada guia explica o que está acontecendo com ele, os 5 desafios da fase, frases que ajudam e frases que atrapalham, uma rotina de 10 minutos e quando procurar ajuda. Com base em orientações da Sociedade Brasileira de Pediatria, do Ministério da Saúde, da OMS e do UNICEF.</p>
+    </div>
+    <div class="guias">
+      <article class="guia"><div class="foto"><img src="../img/fase-bebe.jpg" alt="Pai sentado no sofá com o bebê recém-nascido dormindo no colo" width="960" height="640" loading="lazy"></div>
+        <div class="corpo"><p class="eyebrow">Guia 1 · do nascimento a 1 ano</p><h3>Pai de Primeira Viagem</h3><p>Para as três da manhã, quando um pacotinho chora e você jura que todo mundo sabe fazer isso, menos você.</p></div></article>
+      <article class="guia"><div class="foto"><img src="../img/fase-pequeno.jpg" alt="Pai agachado e sorrindo, estendendo a mão para o filho pequeno que faz birra deitado no tapete" width="960" height="640" loading="lazy"></div>
+        <div class="corpo"><p class="eyebrow">Guia 2 · de 1 a 3 anos</p><h3>Pequeno no Tamanho, Gigante na Birra</h3><p>Para a fase em que você tem um plano e o seu filho tem outros dezessete.</p></div></article>
+      <article class="guia"><div class="foto"><img src="../img/fase-crianca.jpg" alt="Pai e filha rindo dentro de uma cabaninha de lençol, com uma lanterna" width="960" height="640" loading="lazy"></div>
+        <div class="corpo"><p class="eyebrow">Guia 3 · de 4 a 6 anos</p><h3>Pai, Brinca Comigo?</h3><p>Para quando o "daqui a pouco" vira amanhã, e ele só precisa de dez minutos seus de verdade.</p></div></article>
+      <article class="guia"><div class="foto"><img src="../img/fase-escola.jpg" alt="Pai e filho de mochila conversando e rindo na calçada, a caminho da escola" width="960" height="640" loading="lazy"></div>
+        <div class="corpo"><p class="eyebrow">Guia 4 · de 7 a 12 anos</p><h3>Pai, Preciso Te Contar Uma Coisa</h3><p>Para a idade em que ele não fala quando você pergunta. Fala quando se sente seguro.</p></div></article>
+      <article class="guia"><div class="foto"><img src="../img/fase-adolescente.jpg" alt="Pai dirigindo e filho adolescente com fone no pescoço, os dois rindo no carro" width="960" height="640" loading="lazy"></div>
+        <div class="corpo"><p class="eyebrow">Guia 5 · 13 anos ou mais</p><h3>Quando o Pai Já Não Sabe Tudo</h3><p>Para quando você sai do cargo de chefe e vira consultor: fala pouco, fica por perto e é chamado quando aperta.</p></div></article>
+    </div>
+  </div></section>
+
+  <!-- os 5 bônus -->
+  <section class="sec escuro"><div class="in largo">
+    <div class="in" style="padding:0">
+      <p class="eyebrow centro">E ainda tem mais</p>
+      <h2 class="tt" style="margin-top:8px">5 bônus, cada um para uma situação que trava muito pai</h2>
+    </div>
+    <div class="bonus">
+      <article class="b"><span class="tag">Bônus 1</span><p class="obj">Para quem diz: <q>Não moro com meu filho.</q></p><h3>Pai Perto, Mesmo Longe</h3><p>O kit do pai que não mora com o filho: 15 ideias baratas para o fim de semana, uma chamada de vídeo que não vira "e aí, tudo bem? tudo" e como falar da mãe na frente dele.</p></article>
+      <article class="b"><span class="tag">Bônus 2</span><p class="obj">Para quem diz: <q>Nunca sei o que conversar com ele.</q></p><h3>Baralho do Papo de Pai</h3><p>60 cartas de perguntas para pai e filho, separadas por idade, e mais 6 em que quem pergunta é o filho. Para imprimir e usar no jantar, no carro ou antes de dormir.</p></article>
+      <article class="b"><span class="tag">Bônus 3</span><p class="obj">Para quem diz: <q>Não sei o que fazer nas férias.</q></p><h3>Operação Férias Sem Tela</h3><p>31 dias de pai e filho para dezembro e janeiro, gastando zero ou quase zero. Cada dia tem uma versão para os pequenos e outra para os maiores, e ainda 10 ideias para dia de chuva.</p></article>
+      <article class="b"><span class="tag">Bônus 4</span><p class="obj">Para quem diz: <q>Aqui em casa tudo vira discussão.</q></p><h3>Combinado de Casa</h3><p>Três folhas para imprimir, preencher em família e prender na geladeira: quadro de rotina, combinado de telas e regras da casa, em versões para cada idade.</p></article>
+      <article class="b"><span class="tag">Bônus 5</span><p class="obj">Para quem diz: <q>Quero dar de presente para ele.</q></p><h3>Presente Para um Pai Real</h3><p>Cartões com textos prontos para quem dá o Manual de presente: para o marido, para o pai, para o irmão ou o amigo. É só trocar os nomes e mandar junto com o acesso.</p></article>
+    </div>
+  </div></section>
+
+  <!-- para quem é -->
+  <section class="sec claro"><div class="in">
+    <h2 class="tt">Para quem é o Manual do Pai Real</h2>
+    <div class="paraquem">
+      <div class="pq"><div><b>O pai que trabalha muito</b><p>e chega em casa sem energia e sem ideia. São 10 minutos, com o que já tem em casa.</p></div></div>
+      <div class="pq"><div><b>O pai de primeira viagem</b><p>que quer acertar desde o começo e ainda não sabe nem por onde segurar.</p></div></div>
+      <div class="pq"><div><b>O pai separado</b><p>que vê o filho no fim de semana ou pela chamada de vídeo e quer aproveitar cada encontro.</p></div></div>
+      <div class="pq"><div><b>A mãe que quer presentear</b><p>com um presente para ele usar com o filho o ano inteiro, sem cobrança e sem indireta.</p></div></div>
+    </div>
+    <p class="slogan">Pai real. Filho real. Sem perfeição.</p>
+  </div></section>
+
+  <!-- âncora + preço -->
+  <section class="sec papel" id="preco"><div class="in">
+    <h2 class="tt">Tudo o que você recebe</h2>
+    <div class="ancora" id="ancora"></div>
+    <p class="soma">Tudo isso somado: <s data-total>R$ 215</s></p>
+    <p class="hoje">Hoje, tudo por</p>
+    <div class="preco"><div class="x" data-preco>R$ 47</div><p class="linha-preco" data-linha>R$ 47 + R$ 0,99 de taxa do pagamento · pagamento único · Pix ou cartão</p></div>
+    <p class="unico">Você paga uma vez só: sem mensalidade e sem renovação automática. O link e o código de acesso chegam no seu e-mail logo depois da compra.</p>
+    <div class="bloco-btn"><a class="btn" data-comprar>Quero o Manual do Pai Real<small data-linha>R$ 47 + R$ 0,99 de taxa do pagamento · pagamento único · Pix ou cartão</small></a></div>
+    <p class="mini">Pagamento pela Cakto.</p>
+  </div></section>
+
+  <!-- garantia -->
+  <section class="sec escuro"><div class="in garantia">
+    <div class="selo7" aria-hidden="true"><b>7</b><span>DIAS</span></div>
+    <h2 class="tt">Garantia Pai Real: 7&nbsp;dias, sem condição</h2>
+    <p>Entre, abra o app e faça as primeiras missões com seu filho. Se em até 7 dias você achar que não é para você, é só pedir o reembolso e você recebe o seu dinheiro de volta. Sem condição e sem letra miúda. O risco fica com a gente.</p>
+  </div></section>
+
+  <!-- urgência verdadeira -->
+  <section class="sec claro"><div class="in">
+    <h2 class="tt">Por que começar agora</h2>
+    <div class="urg">
+      <div class="u"><span class="ic" aria-hidden="true">🎒</span><div><b>As férias estão chegando</b><p>E com elas a pergunta das nove da manhã: "Pai, o que a gente vai fazer hoje?". A Operação Férias Sem Tela já tem resposta para 31 dias.</p></div></div>
+      <div class="u"><span class="ic" aria-hidden="true">🎁</span><div><b>O Natal também</b><p>Para quem vai presentear: um presente que faz sentido o ano inteiro. Não é mais uma meia.</p></div></div>
+      <div class="u"><span class="ic" aria-hidden="true">⏱️</span><div><b>E a primeira missão pode ser hoje</b><p>Dez minutos, hoje à noite, só você e seu filho.</p></div></div>
+    </div>
+    <div class="bloco-btn"><a class="btn" data-comprar>Quero o Manual do Pai Real<small data-linha>R$ 47 + R$ 0,99 de taxa do pagamento · pagamento único · Pix ou cartão</small></a></div>
+  </div></section>
+
+  <!-- perguntas -->
+  <section class="sec creme2"><div class="in">
+    <h2 class="tt">Perguntas frequentes</h2>
+    <div class="faq" id="faq"></div>
+  </div></section>
+
+</main>
+
+<footer class="escuro rodape" id="rodape"><div class="in">
+  <span class="emb"><img src="../img/icone-180.png" alt="" width="44" height="44" loading="lazy"></span>
+  <p>Manual do Pai Real · @paiperfeitonaoexiste</p>
+  <p class="slogan-r">Pai perfeito não existe. Pai presente se constrói.</p>
+  <p>Você tem 7 dias de arrependimento, garantidos por lei.</p>
+  <p>Conteúdo de apoio para o dia a dia. Não substitui pediatra nem psicólogo.</p>
+  <p><button type="button" class="link" id="refazerRodape">Refazer o teste</button></p>
+</div></footer>
+
+<div class="cta" id="cta" hidden><a class="btn" data-comprar>Quero o Manual do Pai Real<small data-linha>R$ 47 + R$ 0,99 de taxa do pagamento · pagamento único</small></a></div>
+
+<script>
+// ===== Mude só aqui =====
+const CHECKOUT = "https://pay.cakto.com.br/x9cj6qk_1392462"; // checkout da Cakto (Manual do Pai Real). Vazio ("") = os botões mostram "Em breve".
+const PRECO = 47;    // reais, pagamento único
+const TAXA = 0.99;   // taxa de serviço que a Cakto cobra no checkout; se mudar, troque só este valor
+// Valor de cada item na ancoragem (decisão do Gabriel, 29/11): a soma aparece sozinha.
+const ITENS = [
+  ["Pai Real de Bolso (o app, com as 6 ferramentas)", 67],
+  ["Coleção Pai em Cada Fase (5 guias)", 49],
+  ["Bônus 1: Pai Perto, Mesmo Longe", 27],
+  ["Bônus 2: Baralho do Papo de Pai", 19],
+  ["Bônus 3: Operação Férias Sem Tela", 27],
+  ["Bônus 4: Combinado de Casa", 17],
+  ["Bônus 5: Presente Para um Pai Real", 9],
+];
+// Textos do teste e das missões grátis, copiados de conteudo/app-fases-0a6.json e app-fases-7mais.json (chave "placar" e missoes[missaoGratis]).
+// Se esses arquivos mudarem, atualize este bloco com o mesmo texto.
+const DADOS = {
+ "introducao": "São 10 frases sobre hábitos do dia a dia. Não é prova e não mede o seu valor como pai: mede só como anda a rotina de vocês hoje. Responda com sinceridade, que ninguém está olhando.",
+ "perguntaInicial": {
+  "pergunta": "Quem está respondendo?",
+  "opcoes": [
+   {
+    "id": "pai",
+    "texto": "Sou o pai"
+   },
+   {
+    "id": "presente",
+    "texto": "Quero presentear um pai"
+   }
+  ]
+ },
+ "respostas": [
+  {
+   "texto": "Raramente",
+   "valor": 0
+  },
+  {
+   "texto": "Às vezes",
+   "valor": 0.5
+  },
+  {
+   "texto": "Frequentemente",
+   "valor": 1
+  }
+ ],
+ "afirmacoes": [
+  {
+   "pai": "Reservo momentos de atenção só para o meu filho, sem fazer outra coisa junto.",
+   "presente": "Ele reserva momentos de atenção só para o filho, sem fazer outra coisa junto."
+  },
+  {
+   "pai": "Sei do que meu filho gosta hoje: a brincadeira, o desenho, a música ou o jogo do momento.",
+   "presente": "Ele sabe do que o filho gosta hoje: a brincadeira, o desenho, a música ou o jogo do momento."
+  },
+  {
+   "pai": "Participo dos cuidados e da rotina: comida, banho, escola, hora de dormir.",
+   "presente": "Ele participa dos cuidados e da rotina: comida, banho, escola, hora de dormir."
+  },
+  {
+   "pai": "Quando meu filho fala comigo, consigo ouvir sem olhar para o celular.",
+   "presente": "Quando o filho fala com ele, ele consegue ouvir sem olhar para o celular."
+  },
+  {
+   "pai": "Faço o que ele gosta, mesmo quando não é o meu programa preferido.",
+   "presente": "Ele faz o que o filho gosta, mesmo quando não é o programa preferido dele."
+  },
+  {
+   "pai": "Quando erro com meu filho, reconheço e procuro consertar.",
+   "presente": "Quando erra com o filho, ele reconhece e procura consertar."
+  },
+  {
+   "pai": "Procuro entender os desafios da idade em que ele está.",
+   "presente": "Ele procura entender os desafios da idade em que o filho está."
+  },
+  {
+   "pai": "Crio oportunidades para a gente conversar, brincar ou fazer algo junto.",
+   "presente": "Ele cria oportunidades para os dois conversarem, brincarem ou fazerem algo juntos."
+  },
+  {
+   "pai": "Temos momentos só nossos que cabem na rotina, mesmo nos dias corridos.",
+   "presente": "Os dois têm momentos só deles que cabem na rotina, mesmo nos dias corridos."
+  },
+  {
+   "pai": "Demonstro carinho de um jeito que meu filho percebe.",
+   "presente": "Ele demonstra carinho de um jeito que o filho percebe."
+  }
+ ],
+ "faixas": [
+  {
+   "min": 0,
+   "max": 3.5,
+   "titulo": "Pai em aquecimento",
+   "texto": "Sua nota mostra que a correria tem ficado com a maior parte do tempo e que a presença está acontecendo no improviso. O lado bom: você parou para fazer este teste, e pai que não liga não faz isso. Seu primeiro passo é pequeno: dez minutos hoje, só você e seu filho, com o celular longe."
+  },
+  {
+   "min": 4,
+   "max": 6,
+   "titulo": "Pai em campo, procurando a posição",
+   "texto": "Sua nota mostra que você participa, mas ainda depende de sobrar tempo e de ter ideia na hora. Você já tem momentos bons com seu filho, e é neles que dá para se apoiar. Seu primeiro passo: escolha um horário fixo do dia para os dez minutos de vocês e não desmarque."
+  },
+  {
+   "min": 6.5,
+   "max": 8,
+   "titulo": "Pai titular",
+   "texto": "Sua nota mostra que a presença já faz parte da rotina, com um ou outro hábito ainda falhando. Seu filho já sabe que pode contar com você, e isso é o mais difícil de construir. Seu primeiro passo: olhe a frase em que você marcou a nota mais baixa e cuide só dela nesta semana."
+  },
+  {
+   "min": 8.5,
+   "max": 10,
+   "titulo": "Craque da presença (que também perde pênalti)",
+   "texto": "Sua nota mostra hábitos fortes de presença, daqueles que o filho leva para a vida. Você escuta, participa e conserta quando erra, e é isso que conta, porque pai perfeito não existe. Seu primeiro passo: se prepare para a próxima fase, porque seu filho muda e o jeito de estar presente muda junto."
+  }
+ ],
+ "resultadoPresente": {
+  "titulo": "Um presente que vira tempo junto",
+  "texto": "Aqui não tem nota: ninguém merece ser avaliado pelas costas, e pai perfeito não existe. Suas respostas mostram os momentos em que uma ideia pronta ajudaria, e é isso que o Manual do Pai Real entrega: o que fazer e o que falar em cada fase, em dez minutos por dia. É um presente para ele usar com o filho, sem cobrança e sem sermão."
+ },
+ "missoes": {
+  "bebe": {
+   "titulo": "Dança lenta na sala",
+   "fazer": "Coloque uma música que você gosta, pegue seu filho no colo com a cabeça dele bem apoiada e dance devagar pela sala. Balanço leve, como quem embala, sem movimento brusco. Cante junto se quiser.",
+   "porque": "Daqui a alguns anos ele não vai caber no seu colo, e essa dança é uma lembrança que fica em você."
+  },
+  "pequeno": {
+   "titulo": "Cabaninha de lençol",
+   "fazer": "Estique um lençol entre duas cadeiras ou por cima da mesa e entre lá com ele. Leve uma lanterna, um livrinho e dois bonecos. Fiquem ali dentro dez minutos, falando baixinho como se fosse segredo.",
+   "porque": "Um esconderijo com o pai dentro vira lembrança de infância, e não custa nada."
+  },
+  "crianca": {
+   "titulo": "Campeonato de avião de papel",
+   "fazer": "Pegue folhas usadas e faça um avião de papel com ele, cada um o seu. Marquem uma linha no chão e vejam qual voa mais longe. Deixe ele enfeitar o dele e dar nome ao piloto.",
+   "porque": "Fazer uma coisa com as mãos, junto com o pai, e depois competir de brincadeira é diversão garantida sem gastar nada."
+  },
+  "escola": {
+   "titulo": "A melhor e a pior do dia",
+   "fazer": "No jantar ou na hora de dormir, pergunte: 'Qual foi a melhor parte do seu dia? E a pior?'. Depois responda as duas perguntas você também. Só escute, sem dar conselho nem corrigir.",
+   "porque": "'Como foi a escola?' rende um 'legal', mas pergunta com começo e fim rende história."
+  },
+  "adolescente": {
+   "titulo": "Carona sem interrogatório",
+   "fazer": "Ofereça levar ou buscar seu filho em algum lugar hoje. No carro ou no caminho, não faça nenhuma pergunta sobre nota, quarto ou futuro. Comente uma coisa leve e deixe o silêncio em paz.",
+   "porque": "Lado a lado, sem olho no olho e sem cobrança, é onde o adolescente mais fala."
+  }
+ }
+};
+
+(() => {
+"use strict";
+const $ = (s) => document.querySelector(s);
+const v = $("#v");
+const CHAVE = "paireal-quiz"; // o app (mesmo site) lê daqui: { quem, fase, nota, data }
+const reais = (x) => "R$ " + (Number.isInteger(x) ? String(x) : x.toFixed(2).replace(".", ","));
+const LINHA = `${reais(PRECO)} + ${reais(TAXA)} de taxa do pagamento · pagamento único · Pix ou cartão`;
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const umaCasa = (n) => n.toFixed(1).replace(".", ",");
+const semMov = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+
+const FASES = [
+  { id: "bebe", rotulo: "0 a 1 ano", ic: "🍼", alt: "Pai sentado no sofá com o bebê recém-nascido dormindo no colo" },
+  { id: "pequeno", rotulo: "1 a 3 anos", ic: "🧸", alt: "Pai agachado e sorrindo, estendendo a mão para o filho pequeno que faz birra no tapete" },
+  { id: "crianca", rotulo: "4 a 6 anos", ic: "🎨", alt: "Pai e filha rindo dentro de uma cabaninha de lençol, com uma lanterna" },
+  { id: "escola", rotulo: "7 a 12 anos", ic: "🎒", alt: "Pai e filho de mochila conversando e rindo na calçada" },
+  { id: "adolescente", rotulo: "13 anos ou mais", ic: "🎧", alt: "Pai dirigindo e filho adolescente rindo no carro" },
+];
+const faseDe = (id) => FASES.find((f) => f.id === id);
+const imgFase = (id) => `../img/fase-${id}.jpg`;
+const NFRASES = DADOS.afirmacoes.length; // 10
+const TOTAL = NFRASES + 2;               // quem + idade + frases
+const ICQUEM = { pai: "👨", presente: "🎁" };
+const INTRO_PRESENTE = "São 10 frases sobre o dia a dia dele com o filho. Aqui não tem nota: é só para ver onde uma ideia pronta ajudaria. Responda do jeito que você vê.";
+
+/* ---------- botões de compra, preço e âncora ---------- */
+function prepararCompra() {
+  // a linha do preço vai em pedaços que não se partem no meio (o "·" nunca começa uma linha)
+  const pedacos = (curta) => { const p = [`${reais(PRECO)} + ${reais(TAXA)} de taxa do pagamento`, "pagamento único"].concat(curta ? [] : ["Pix ou cartão"]); return p.map((t, k) => `<span class="seg">${t}${k < p.length - 1 ? " ·" : ""}</span>`).join(" "); };
+  document.querySelectorAll("[data-linha]").forEach((el) => { el.innerHTML = pedacos(!!el.closest(".cta")); });
+  document.querySelectorAll("[data-preco]").forEach((el) => { el.textContent = reais(PRECO); });
+  document.querySelectorAll("[data-comprar]").forEach((a) => {
+    if (CHECKOUT) { a.href = CHECKOUT; a.classList.remove("breve"); a.removeAttribute("aria-disabled"); }
+    else { a.removeAttribute("href"); a.classList.add("breve"); a.setAttribute("aria-disabled", "true"); a.textContent = "Em breve"; }
+  });
+  const total = ITENS.reduce((s, [, x]) => s + x, 0);
+  $("#ancora").innerHTML = ITENS.map(([t, x]) => `<div><b style="font-weight:600">${esc(t)}</b><span>${reais(x)}</span></div>`).join("");
+  document.querySelectorAll("[data-total]").forEach((el) => { el.textContent = reais(total); });
+}
+
+/* ---------- perguntas frequentes ---------- */
+function prepararFaq() {
+  const F = [
+    ["É um curso?", "Não. Não tem aula para assistir. É uma ferramenta no celular: você abre, diz a idade do seu filho e vê o que fazer hoje, o que falar nas horas difíceis e o que esperar da fase. Os guias e os bônus vêm junto."],
+    ["Preciso baixar algum aplicativo?", "Não. O Pai Real de Bolso abre no navegador do celular. Se quiser, dá para colocar o ícone na tela inicial, como um aplicativo."],
+    ["Serve para a idade do meu filho?", "Serve do bebê ao adolescente. São 5 fases: 0 a 1 ano, 1 a 3, 4 a 6, 7 a 12 e 13 anos ou mais, e tudo muda de acordo com a idade que você escolher."],
+    ["Tenho pouco tempo. Vou conseguir usar?", "As missões levam 10 minutos e quase sempre usam o que você já tem em casa. Não precisa mudar a rotina inteira: basta encaixar 10 minutos no dia."],
+    ["Não moro com meu filho. Serve para mim?", "Serve. O bônus Pai Perto, Mesmo Longe foi feito para isso: ideias para o fim de semana, para a chamada de vídeo e para não deixar seu filho no meio de briga de adulto."],
+    ["Quero dar de presente. Como faço?", "Você compra, recebe o acesso no seu e-mail e manda para ele. O bônus Presente Para um Pai Real traz cartões com textos prontos para enviar junto."],
+    ["Como recebo? Tem mensalidade?", `Você paga uma vez só: ${reais(PRECO)} + ${reais(TAXA)} de taxa do pagamento, no Pix ou no cartão, pela Cakto. O link e o código de acesso chegam no seu e-mail logo depois da compra. Sem mensalidade e sem renovação automática.`],
+    ["Substitui pediatra ou psicólogo?", "Não. É apoio para o dia a dia, feito com base em orientações de fontes sérias, como a Sociedade Brasileira de Pediatria e o Ministério da Saúde. Quando o assunto pede ajuda de um profissional, o próprio conteúdo avisa."],
+  ];
+  $("#faq").innerHTML = F.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+}
+
+/* ---------- barra de compra que acompanha a página (só depois do teste, fora do rodapé) ---------- */
+function prepararBarra() {
+  const cta = $("#cta"), teste = $("#teste"), rodape = $("#rodape");
+  const naTela = new Set(); // botões de compra da página que estão aparecendo agora
+  let pedido = false;
+  const olha = () => {
+    pedido = false;
+    if (!CHECKOUT) { cta.hidden = true; return; }
+    const passou = teste.getBoundingClientRect().bottom < 60;
+    const noFim = rodape.getBoundingClientRect().top < window.innerHeight - 40;
+    cta.hidden = !passou || noFim || naTela.size > 0;
+  };
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((itens) => { itens.forEach((it) => (it.isIntersecting ? naTela.add(it.target) : naTela.delete(it.target))); olha(); });
+    document.querySelectorAll("main [data-comprar]").forEach((b) => io.observe(b));
+  }
+  addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(olha); } }, { passive: true });
+  addEventListener("resize", olha);
+  olha();
+}
+
+/* ---------- o teste ---------- */
+const S = { quem: null, fase: null, resp: [] };
+let atual = 0, geracao = 0;
+const prog = (p) => { $("#progBox").hidden = p == null; if (p != null) $("#prog").style.width = Math.round(p * 100) + "%"; };
+// O "‹ Voltar" da página e o voltar do celular voltam uma tela (sem sair da página).
+const marca = (q, trocar) => { try { history[trocar ? "replaceState" : "pushState"]({ q }, ""); } catch (e) { /* sem histórico: segue */ } };
+const primeiraSemResposta = () => { for (let k = 0; k < NFRASES; k++) if (typeof S.resp[k] !== "number") return k; return NFRASES; };
+const topo = () => { if (window.scrollY > 0) window.scrollTo(0, 0); };
+const vaiOferta = () => $("#oferta").scrollIntoView({ behavior: semMov() ? "auto" : "smooth", block: "start" });
+
+function voltar() {
+  const q = history.state && history.state.q;
+  if ((typeof q === "number" && q > 0) || q === "res") history.back();
+  else passo(Math.max(0, atual - 1));
+}
+
+function passo(s, semHist) {
+  // não deixa abrir uma tela sem as respostas de antes (ex.: o "avançar" do navegador depois de refazer)
+  let alvo = s;
+  if (alvo >= 1 && !S.quem) alvo = 0;
+  if (alvo >= 2 && !S.fase) alvo = 1;
+  if (alvo >= 2) alvo = Math.min(alvo, primeiraSemResposta() + 2);
+  geracao++; atual = alvo;
+  if (!semHist) marca(alvo); else if (alvo !== s) marca(alvo, true);
+  topo();
+  if (alvo === 0) return telaQuem();
+  if (alvo === 1) return telaIdade();
+  return telaFrase(alvo - 2);
+}
+
+function telaQuem() {
+  prog(null);
+  const p = DADOS.perguntaInicial;
+  v.innerHTML = `
+    <div class="hero"><img src="${imgFase("crianca")}" alt="Pai e filha rindo dentro de uma cabaninha de lençol, com uma lanterna" width="960" height="640" fetchpriority="high"></div>
+    <h1>Seu filho não veio com manual. <span class="ouro-m">Agora você tem um.</span></h1>
+    <p class="sub">Descubra sua nota de pai presente e ganhe a primeira missão de 10 minutos para fazer hoje.</p>
+    <div class="chips"><span>Grátis</span><span>10 frases</span><span>2 minutos</span><span>Sem cadastro</span></div>
+    <p class="pergunta">${esc(p.pergunta)}</p>
+    <div class="choices">${p.opcoes.map((o) => `<button class="choice${S.quem === o.id ? " sel" : ""}" type="button" data-quem="${esc(o.id)}"><span class="ic" aria-hidden="true">${ICQUEM[o.id] || "•"}</span>${esc(o.texto)}</button>`).join("")}</div>
+    <p class="ver-direto">Prefere ver o Manual antes? <button type="button" id="verDireto">Ver o que vem nele</button></p>`;
+  v.querySelectorAll("[data-quem]").forEach((b) => (b.onclick = () => escolher(b, () => {
+    if (S.quem !== b.dataset.quem) S.resp = [];
+    S.quem = b.dataset.quem;
+  }, 1)));
+  $("#verDireto").onclick = vaiOferta;
+}
+
+function telaIdade() {
+  prog(1 / TOTAL);
+  const pai = S.quem === "pai";
+  v.innerHTML = `
+    <div class="qtop"><button class="voltar" type="button" data-voltar>‹ Voltar</button><p class="eyebrow">Antes das frases</p></div>
+    <h2 class="frase">${pai ? "Quantos anos tem o seu filho?" : "Quantos anos tem o filho dele?"}</h2>
+    <p class="dica">Tem mais de um? Escolha um deles para pensar agora.</p>
+    <div class="choices">${FASES.map((f) => `<button class="choice${S.fase === f.id ? " sel" : ""}" type="button" data-fase="${f.id}"><span class="ic" aria-hidden="true">${f.ic}</span>${f.rotulo}</button>`).join("")}</div>`;
+  v.querySelectorAll("[data-fase]").forEach((b) => (b.onclick = () => escolher(b, () => {
+    S.fase = b.dataset.fase;
+    try { new Image().src = imgFase(S.fase); } catch (e) { /* só adianta a imagem do resultado */ }
+  }, 2)));
+}
+
+function telaFrase(i) {
+  prog((i + 2) / TOTAL);
+  const pai = S.quem === "pai";
+  const a = DADOS.afirmacoes[i];
+  v.innerHTML = `
+    <div class="qtop"><button class="voltar" type="button" data-voltar>‹ Voltar</button><p class="eyebrow">Frase ${i + 1} de ${NFRASES}</p></div>
+    ${i === 0 ? `<p class="intro">${esc(pai ? DADOS.introducao : INTRO_PRESENTE)}</p>` : ""}
+    <h2 class="frase">${esc(pai ? a.pai : a.presente)}</h2>
+    <p class="dica">${pai ? "Isso acontece na sua rotina?" : "Isso acontece na rotina dele?"}</p>
+    <div class="choices">${DADOS.respostas.map((r) => `<button class="choice${S.resp[i] === r.valor ? " sel" : ""}" type="button" data-valor="${r.valor}">${esc(r.texto)}</button>`).join("")}</div>`;
+  v.querySelectorAll("[data-valor]").forEach((b) => (b.onclick = () => escolher(b, () => { S.resp[i] = Number(b.dataset.valor); }, i + 1 < NFRASES ? i + 3 : "res")));
+}
+
+// marca a escolha, espera um instante (para a pessoa ver o que tocou) e segue
+function escolher(btn, guardar, proximo) {
+  const g = geracao;
+  v.querySelectorAll(".choice").forEach((c) => { c.classList.toggle("sel", c === btn); c.disabled = true; });
+  guardar();
+  setTimeout(() => { if (g !== geracao) return; if (proximo === "res") calculando(); else passo(proximo); }, 170);
+}
+
+function calculando() {
+  const g = ++geracao; atual = "res"; marca("res");
+  prog(1); topo();
+  v.innerHTML = `<div class="calc"><span class="roda" aria-hidden="true"></span><p class="frase">Somando suas respostas…</p></div>`;
+  setTimeout(() => { if (g === geracao) resultado(true); }, semMov() ? 200 : 1300);
+}
+
+function salvar(r) {
+  try {
+    const antes = JSON.parse(localStorage.getItem(CHAVE) || "null");
+    if (r.quem === "presente" && antes && antes.quem === "pai") return; // não apaga a nota de um pai que já fez o teste neste celular
+    localStorage.setItem(CHAVE, JSON.stringify(r));
+  } catch (e) { /* navegador sem armazenamento (aba anônima etc.): segue sem salvar */ }
+}
+
+function resultado(semHist) {
+  if (!S.quem || !S.fase || primeiraSemResposta() < NFRASES) return passo(NFRASES + 2, true);
+  geracao++; atual = "res";
+  if (!semHist) marca("res");
+  prog(null); topo();
+  const pai = S.quem === "pai";
+  const fase = faseDe(S.fase), m = DADOS.missoes[S.fase];
+  const nota = pai ? Math.round(S.resp.reduce((s, x) => s + x, 0) * 10) / 10 : null;
+  const fx = pai ? (DADOS.faixas.find((f) => nota >= f.min - 1e-9 && nota <= f.max + 1e-9) || DADOS.faixas.find((f) => nota <= f.max) || DADOS.faixas[DADOS.faixas.length - 1]) : null;
+  salvar({ quem: S.quem, fase: S.fase, nota, data: new Date().toISOString() });
+
+  const topoRes = pai ? `
+      <p class="eyebrow">Seu Placar da Presença</p>
+      <div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#E6DCC8" stroke-width="11"/><circle id="anel" cx="60" cy="60" r="50" fill="none" stroke="#C9A227" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.2s ease"/></svg>
+        <div class="v"><div><b><span id="nb">${semMov() ? umaCasa(nota) : "0,0"}</span><small>/10</small></b><span class="lbl">sua nota</span></div></div></div>
+      <span class="pill">${esc(fx.titulo)}</span>
+      <p class="res-txt">${esc(fx.texto)}</p>` : `
+      <p class="eyebrow">Resultado de quem vai presentear</p>
+      <h2>${esc(DADOS.resultadoPresente.titulo)}</h2>
+      <p class="res-txt">${esc(DADOS.resultadoPresente.texto)}</p>`;
+
+  v.innerHTML = `<div class="res quiz" style="padding:0;gap:16px">
+      ${topoRes}
+      <article class="missao">
+        <div class="foto"><img src="${imgFase(S.fase)}" alt="${esc(fase.alt)}" width="960" height="640" loading="lazy"></div>
+        <div class="corpo">
+          <p class="eyebrow">${pai ? "Sua primeira missão grátis" : "Missão grátis para ele fazer hoje"}</p>
+          <p class="meta">10 minutos · ${esc(fase.rotulo)}</p>
+          <h3>${esc(m.titulo)}</h3>
+          <p class="rot">O que fazer</p><p>${esc(m.fazer)}</p>
+          <p class="rot">Por que importa</p><p>${esc(m.porque)}</p>
+        </div>
+      </article>
+      <p class="aviso">Autoavaliação, sem finalidade clínica.</p>
+      <button class="btn" type="button" id="irOferta">Conhecer o Manual do Pai Real</button>
+      <button class="link" type="button" id="refazer" style="margin-top:0">Refazer o teste</button>
+    </div>`;
+  $("#irOferta").onclick = vaiOferta;
+  $("#refazer").onclick = refazer;
+
+  if (pai && !semMov()) {
+    requestAnimationFrame(() => { const anel = $("#anel"); if (anel) anel.style.strokeDashoffset = String(314.16 * (1 - nota / 10)); });
+    const g = geracao, t0 = performance.now();
+    const an = (t) => { if (g !== geracao) return; const k = Math.min(1, (t - t0) / 1200); const el = $("#nb"); if (el) el.textContent = umaCasa(Math.round(nota * k * 10) / 10); if (k < 1) requestAnimationFrame(an); };
+    requestAnimationFrame(an);
+  } else if (pai) { const anel = $("#anel"); if (anel) anel.style.strokeDashoffset = String(314.16 * (1 - nota / 10)); }
+}
+
+function refazer() { S.quem = null; S.fase = null; S.resp = []; passo(0); }
+
+v.addEventListener("click", (e) => { if (e.target.closest("[data-voltar]")) voltar(); });
+addEventListener("popstate", (e) => {
+  const q = e.state && e.state.q;
+  if (q === "res") resultado(true);
+  else if (typeof q === "number") passo(q, true);
+});
+$("#refazerRodape").onclick = refazer;
+
+prepararCompra();
+prepararFaq();
+prepararBarra();
+marca(0, true);
+passo(0, true);
+})();
+</script>
+</body>
+</html>
