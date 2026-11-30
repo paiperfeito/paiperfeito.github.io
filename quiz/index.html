@@ -151,6 +151,19 @@ p, h1, h2, h3, figure { margin: 0; }
 .cartao h3 + p { margin-top: 6px; }
 .cartao p { color: var(--tx2); font-size: 16px; }
 .cartao .fone { width: 100%; max-width: 170px; justify-self: center; }
+.selo-birra { display: inline-block; justify-self: center; background: var(--verm); color: #fff; font: 800 16px var(--display); letter-spacing: 1px; padding: 6px 14px; border-radius: 999px; margin: 0 auto 12px; }
+.sub-birra { text-align: center; font-size: 17px; max-width: 34ch; margin: 10px auto 18px; color: var(--tx2); }
+.cena-birra { background: #fff; border: 2px solid var(--ouro); border-radius: 18px; padding: 18px; display: grid; gap: 10px; box-shadow: 0 16px 34px -24px rgba(0,0,0,.45); max-width: 520px; margin: 0 auto; text-align: left; }
+.cena-birra .sit { font: 800 19px/1.25 var(--display); }
+.cena-birra .evt { background: #fdecea; border-radius: 12px; padding: 10px 12px; }
+.cena-birra .evt b { color: var(--verm); }
+.cena-birra .exp { background: #eaf6ee; border-radius: 12px; padding: 10px 12px; }
+.cena-birra .exp b { color: #1b7a45; }
+.lista-birra-t { text-align: center; font-weight: 700; margin: 20px 0 8px; }
+.lista-birra { list-style: none; padding: 0; margin: 0 auto; display: grid; gap: 8px; max-width: 520px; text-align: left; }
+.lista-birra li { background: #fff; border-radius: 12px; padding: 10px 14px; box-shadow: 0 8px 20px -16px rgba(0,0,0,.4); }
+.guia-birra { text-align: center; margin-top: 16px; }
+.cartao .fotoPasso { width: 100%; height: auto; max-width: 170px; justify-self: center; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; box-shadow: 0 14px 30px -18px rgba(0,0,0,.55); }
 .cartao.colecao { grid-template-columns: minmax(0, 1fr); }
 .guias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; margin-top: 14px; }
 .guias figure { text-align: center; }
@@ -254,9 +267,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 <div class="cta" id="cta" hidden></div>
 <script>
 // ===== Mude só aqui =====
-const CHECKOUT = "https://pay.cakto.com.br/x9cj6qk_1392462"; // checkout da Cakto: Pai Presente Todo Dia, R$ 47 + taxa, Pix ou cartão, 12 meses de acesso
-const PRECO = 47;    // reais, pagamento único
-const TAXA = 0.99;   // taxa de serviço que a Cakto cobra no checkout; se mudar, troque só este valor
+const CHECKOUT = "https://pay.cakto.com.br/x9cj6qk_1392462"; // checkout da Cakto: Pai Presente Todo Dia, R$ 47 + R$ 0,99 de taxa (a página mostra R$ 48), Pix ou cartão, 12 meses de acesso
+// (30/11, regra do Gabriel) Nunca mostrar "preço + taxa": a página mostra UM preço redondo com a taxa dentro.
+// Na Cakto: R$ 47 + R$ 0,99 de taxa = R$ 47,99 → aqui aparece R$ 48.
+const PRECO = 48;    // reais, pagamento único, já com a taxa do pagamento
 const PARCELAS = 11, PARCELA = 5.24; // o parcelamento que a Cakto mostra no cartão (11x de R$ 5,24). Se o preço ou a taxa mudar, confira no checkout.
 // Valor de cada item na ancoragem (decisão do Gabriel, 29/11): a soma aparece sozinha (R$ 215).
 const ITENS = [
@@ -452,7 +466,7 @@ const lum = (h) => { const n = parseInt(h.slice(1), 16); const c = [n >> 16, (n 
 const tintaSobre = (h) => (lum(h) > 0.18 ? "#14202e" : "#ffffff");
 
 /* ---------- pedaços ---------- */
-const LINHA_CTA = `${reais(PRECO)} + ${reais(TAXA)} de taxa · Pix ou até ${PARCELAS}x · pagamento único`;
+const LINHA_CTA = `${reais(PRECO)} · Pix ou até ${PARCELAS}x · pagamento único`;
 function botao(txt, sub) {
   cta.hidden = false;
   cta.innerHTML = `<a class="btn" href="${CHECKOUT}" target="_blank" rel="noopener">${txt}${sub ? `<small>${sub}</small>` : ""}</a>`;
@@ -461,7 +475,7 @@ const comprar = (txt, sub = "") => `<a class="btn" href="${CHECKOUT}" target="_b
 const fone = (img, alt, eager) => `<div class="fone"><div class="tela"><img src="../img/telas/${img}.jpg" alt="${alt}" width="480" height="1040"${eager ? "" : ' loading="lazy"'}></div></div>`;
 const foto = (nome, alt, eager) => `<img src="../img/pagina/${nome}.jpg" alt="${alt}" width="800" height="800"${eager ? "" : ' loading="lazy"'}>`;
 const precoBloco = () => `<p class="mas">Por apenas:</p>
-    <div class="preco"><div class="x"><small>${PARCELAS}x de</small> ${reais(PARCELA)}</div><p class="av">ou ${reais(PRECO)} à vista</p><p class="tx-taxa">+ ${reais(TAXA)} de taxa do pagamento <span style="white-space:nowrap">· Pix ou cartão</span></p></div>
+    <div class="preco"><div class="x"><small>${PARCELAS}x de</small> ${reais(PARCELA)}</div><p class="av">ou ${reais(PRECO)} à vista</p><p class="tx-taxa">Pix ou cartão</p></div>
     <p class="unico">${UNICO} 12 meses de acesso.<small>Cerca de ${POR_DIA} por dia</small></p>
     <p class="garantia">🛡️ <b>Garantia de 7 dias:</b> se não gostar, você pede e recebe o dinheiro de volta.</p>`;
 
@@ -496,7 +510,7 @@ function inicio() {
   prog(null); semVenda();
   v.innerHTML = `<section class="blk branco b0"><div class="in">
     <h1 class="tt">Seja um <span class="v">pai mais presente</span> em apenas <span class="m">10 minutos por dia</span>, sem precisar ser um pai perfeito</h1>
-    <p class="pilula"><span>⏱️</span>O app mostra o que fazer e o que falar na fase do seu filho. Sem baixar nada, 10 minutos por dia.</p>
+    <p class="pilula"><span>⏱️</span>O app mostra o que fazer e o que falar na fase do seu filho, inclusive na hora da birra. Sem baixar nada, 10 minutos por dia.</p>
     <div class="compara">
       <figure class="lado antes"><div class="ft">${foto("antes", "Em preto e branco: o pai jogado no sofá olhando o celular e o filho em pé ao lado, com a bola, esperando", true)}<span class="ic nao" aria-hidden="true">✕</span></div><figcaption class="nao"><span><b>Antes</b> do ${NOME}</span></figcaption></figure>
       <figure class="lado depois"><div class="ft">${foto("depois", "Colorida: o mesmo pai e o filho no chão da sala, brincando de bola e rindo, com o celular largado no sofá", true)}<span class="ic sim" aria-hidden="true">✓</span></div><figcaption class="sim"><span><b>Depois</b> do ${NOME}</span></figcaption></figure>
@@ -619,12 +633,26 @@ function resultado() {
   </div></section>
 
   <section class="blk cesc"><div class="in">
-    <h2 class="tt">Esses são os <span class="v">3 passos</span> para estar presente na vida do seu filho, todo dia</h2>
+    <h2 class="tt">Esses são os <span class="v">3 passos</span> para ter uma relação extraordinária com o seu filho</h2>
     <div class="cartoes">
-      <div class="cartao"><div><span class="num">1</span><h3>Abra o app</h3><p>Pelo navegador do celular. Sem baixar nada.</p></div>${fone("inicio", "Tela de início do app Pai Todo Dia")}</div>
-      <div class="cartao"><div><span class="num">2</span><h3>Diga a idade do seu filho</h3><p>O app mostra a fase dele e o que esperar dela.</p></div>${fone("filho", "Tela do app com o nome e a data de nascimento do filho e a fase dele")}</div>
-      <div class="cartao"><div><span class="num">3</span><h3>Faça a missão de 10 minutos</h3><p>E saiba o que falar na hora difícil: birra, tela, briga.</p></div>${fone("missao", "Tela do app com a missão de hoje")}</div>
+      <div class="cartao"><div><span class="num">1</span><h3>Abra o app e diga a idade dele</h3><p>Sem baixar nada. O app mostra a fase do seu filho e o que esperar dela.</p></div>${fone("filho", "Tela do app com o nome e a data de nascimento do filho e a fase dele")}</div>
+      <div class="cartao"><div><span class="num">2</span><h3>Saiba o que fazer e o que falar</h3><p>10 minutos por dia de presença de verdade, e a frase certa na hora da birra, da tela ou da briga.</p></div>${fone("missao", "Tela do app com a missão de hoje")}</div>
+      <div class="cartao"><div><span class="num">3</span><h3>Veja a relação com o seu filho se tornar extraordinária</h3><p>Mais risada, mais conversa e um filho que corre para te contar as coisas. É disso que ele vai lembrar.</p></div><img class="fotoPasso" src="../img/pagina/sucesso.jpg" alt="Pai e filho abraçados, rindo juntos" width="600" height="750" loading="lazy"></div>
     </div>
+  </div></section>
+
+  <section class="blk branco"><div class="in">
+    <p class="selo-birra">A PARTE QUE MAIS SALVA O PAI</p>
+    <h2 class="tt">Seu filho se joga no chão, grita, chora… <span class="v">e você não sabe o que fazer?</span></h2>
+    <p class="sub-birra">Na ferramenta <b>Na Hora H</b> tem a birra passo a passo: a frase que piora, a frase que acalma e o que fazer na hora. Sem grito, sem palmada e sem ceder.</p>
+    <div class="cena-birra">
+      <p class="sit">😤 Ele se jogou no chão do mercado</p>
+      <p class="evt"><b>✕ Evite:</b> “Levanta daí agora, tá todo mundo olhando!”</p>
+      <p class="exp"><b>✓ Experimente:</b> “Eu sei, você queria muito. Hoje não vai dar. Eu fico aqui com você até passar.”</p>
+    </div>
+    <p class="lista-birra-t">E também, cada uma com a frase certa:</p>
+    <ul class="lista-birra">${["Não quer ir embora do parquinho", "Faz escândalo quando você tira o celular", "Quer tudo que vê na loja e chora no “não”", "Bate ou morde quando fica bravo", "Perde no jogo e dá escândalo", "Grita “eu te odeio” na sua cara"].map((t) => `<li>✓ ${t}</li>`).join("")}</ul>
+    <p class="guia-birra">E um guia inteiro só dessa fase: <b>Pequeno no Tamanho, Gigante na Birra</b> (1 a 3 anos).</p>
   </div></section>
 
   <section class="blk ccl"><div class="in">
@@ -652,7 +680,7 @@ function resultado() {
     <h2 class="tt">O ${NOME} <span class="v">é para você que:</span></h2>
     <div class="parav">
       <div class="foto">${foto("paraquem", "Em preto e branco: o pai chegando tarde do trabalho, de mochila, parado na porta do quarto do filho que já dorme")}</div>
-      <div class="lista">${["Chega cansado e não sabe o que fazer com o filho", "Grita e se arrepende depois", "Sente que o filho está crescendo rápido demais", "Vê o filho só querer saber de tela", "Viu o adolescente parar de conversar", "É pai separado e tem medo de virar visita", "Quer ser o pai que não teve"].map((t) => `<div>${t}</div>`).join("")}</div>
+      <div class="lista">${["Não sabe o que fazer na hora da birra", "Chega cansado e não sabe o que fazer com o filho", "Grita e se arrepende depois", "Sente que o filho está crescendo rápido demais", "Vê o filho só querer saber de tela", "Viu o adolescente parar de conversar", "É pai separado e tem medo de virar visita", "Quer ser o pai que não teve"].map((t) => `<div>${t}</div>`).join("")}</div>
     </div>
     <p class="fecho">Se você se viu em pelo menos 2 desses, o <b>${NOME}</b> foi feito pra você.</p>
   </div></section>
@@ -689,6 +717,7 @@ function resultado() {
   <section class="blk ccl"><div class="in">
     <h2 class="tt">Perguntas frequentes</h2>
     <div class="faq">${[["É um curso?", "Não. É um app no celular que mostra o que fazer e o que falar na fase do seu filho, mais 5 guias e 5 bônus em PDF. Nada de aula longa."],
+      ["Ajuda com birra?", "Ajuda, e muito. A Na Hora H traz a birra passo a passo (no mercado, na loja, no parquinho, na hora de desligar a tela), com a frase para evitar, a frase para falar e o que fazer. E tem um guia inteiro só dessa fase: Pequeno no Tamanho, Gigante na Birra."],
       ["Preciso baixar?", "Não. Abre no navegador do celular, sem instalar nada. Dá para colocar o ícone na tela inicial."],
       ["Serve para qualquer idade?", "Do bebê ao adolescente. São 5 fases (0 a 1, 1 a 3, 4 a 6, 7 a 12 e 13 anos ou mais), e o app muda de fase quando o seu filho cresce."],
       ["Tenho pouco tempo, consigo usar?", "Consegue. Cada missão leva 10 minutos e é feita em casa, sem gastar nada."],
